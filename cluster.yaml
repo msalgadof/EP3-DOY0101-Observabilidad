@@ -1,0 +1,19 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: cluster-ep3-istio
+  region: us-east-1
+  version: "1.32"
+
+iam:
+  serviceRoleARN: arn:aws:iam::505943779963:role/LabRole
+
+nodeGroups:
+  - name: ng-ep3
+    instanceType: t3.medium
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 3
+    iam:
+      instanceRoleARN: arn:aws:iam::505943779963:role/LabRole
